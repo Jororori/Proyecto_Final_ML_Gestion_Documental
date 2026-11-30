@@ -1,0 +1,52 @@
+﻿:root {
+  --yau-primary: #0f3d68;
+  --yau-secondary: #1b5e91;
+  --yau-accent: #d4a017;
+}
+
+.bg-yau-primary {
+  background-color: var(--yau-primary) !important;
+}
+
+.btn-yau {
+  background-color: var(--yau-primary);
+  border-color: var(--yau-primary);
+  color: #fff;
+}
+
+.btn-yau:hover {
+  background-color: var(--yau-secondary);
+  border-color: var(--yau-secondary);
+  color: #fff;
+}
+
+.timeline-item {
+  border-left: 3px solid var(--yau-primary);
+  padding-left: 1.25rem;
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+
+.timeline-item::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--yau-accent);
+  border: 2px solid var(--yau-primary);
+  position: absolute;
+  left: -7.5px;
+  top: 4px;
+}
+
+.dropzone-box {
+  border: 2px dashed #adb5bd;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dropzone-box:hover {
+  border-color: var(--yau-primary);
+  background-color: #f1f6fb;
+}
