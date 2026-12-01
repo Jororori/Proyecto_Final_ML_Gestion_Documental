@@ -14,16 +14,16 @@ export default function HomePage({ usuario, setVistaActiva }) {
     <section className="home-page">
       <HomeHeroBanner />
 
-      <div className="container-fluid px-4 px-lg-5 py-5 position-relative" style={{ zIndex: 5 }}>
-        <div className="row g-4 align-items-stretch">
+      <div className="container-fluid px-4 px-lg-5 py-3 position-relative flex-grow-1 d-flex align-items-center" style={{ zIndex: 5 }}>
+        <div className="row g-3 g-lg-4 align-items-stretch w-100 mx-0">
           {/* Columna izquierda: Accesos Rápidos */}
-          <div className="col-12 col-xl-8">
-            <div className="d-flex align-items-center gap-3 mb-4">
+          <div className="col-12 col-xl-8 d-flex flex-column justify-content-center">
+            <div className="d-flex align-items-center gap-3 mb-3">
               <h2 className="home-section-title mb-0">Accesos Rápidos</h2>
               <span className="home-section-line" />
             </div>
 
-            <div className="row g-4">
+            <div className="row g-3">
               <div className="col-12 col-md-4">
                 <QuickAccessCard
                   icon={<ConvocatoriasIcon />}

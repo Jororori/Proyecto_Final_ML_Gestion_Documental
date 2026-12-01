@@ -4,25 +4,23 @@ export default function HomeBottomWave() {
   return (
     <div className="w-100 mt-auto" style={{ lineHeight: 0, pointerEvents: "none" }} aria-hidden="true">
       <svg
-        viewBox="0 0 1440 110"
+        viewBox="0 0 1440 80"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-100"
-        style={{ height: "78px", display: "block" }}
+        style={{ height: "40px", display: "block" }}
         preserveAspectRatio="none"
       >
-        {/* Trazo dorado izquierdo */}
         <path
-          d="M0 10 C180 35, 310 75, 480 96 L0 110 Z"
+          d="M0 8 C190 26, 320 55, 490 70 L0 80 Z"
           fill="#F5B82E"
         />
-        {/* Onda azul marino continua hasta el borde derecho */}
         <path
-          d="M0 44 C190 92, 410 56, 670 64 C960 72, 1210 92, 1440 72 L1440 110 L0 110 Z"
+          d="M0 32 C190 68, 410 40, 670 46 C960 52, 1210 68, 1440 52 L1440 80 L0 80 Z"
           fill="#092751"
         />
         <path
-          d="M0 68 C260 98, 520 76, 860 88 C1110 96, 1290 96, 1440 86 L1440 110 L0 110 Z"
+          d="M0 50 C260 72, 520 55, 860 64 C1110 70, 1290 70, 1440 62 L1440 80 L0 80 Z"
           fill="#061C3D"
         />
       </svg>
