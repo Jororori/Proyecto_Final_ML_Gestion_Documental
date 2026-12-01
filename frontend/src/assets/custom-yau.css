@@ -3,7 +3,7 @@
   --yau-navy-dark: #061c3d;
   --yau-navy-light: #123e7a;
   --yau-gold: #f5b82e;
-  --yau-gold-hover: #e5a519;
+  --yau-gold-hover: #ed9960;
   --yau-bg-soft: #f4f7fb;
   --yau-primary: #092751;
   --yau-secondary: #123e7a;
@@ -28,7 +28,7 @@ body {
 }
 
 .btn-yau {
-  background: linear-gradient(180deg, #103b73 0%, #092751 100%);
+  background: linear-gradient(180deg, #0b3368 0%, #092751 100%);
   border: none;
   color: #ffffff;
   font-weight: 600;
@@ -36,7 +36,7 @@ body {
 }
 
 .btn-yau:hover {
-  background: linear-gradient(180deg, #15498c 0%, #0c3369 100%);
+  background: linear-gradient(180deg, #124485 0%, #0c3369 100%);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(9, 39, 81, 0.28);
   transform: translateY(-1px);
@@ -45,21 +45,21 @@ body {
 .btn-yau-gold {
   background-color: var(--yau-gold);
   border-color: var(--yau-gold);
-  color: #092751;
+  color: #091f3f;
   font-weight: 700;
 }
 
 .btn-yau-gold:hover {
   background-color: var(--yau-gold-hover);
   border-color: var(--yau-gold-hover);
-  color: #061c3d;
+  color: #062758;
 }
 
 /* Escenario de Login */
 .auth-scene {
   position: relative;
   min-height: calc(100vh - 122px);
-  background: linear-gradient(135deg, #edf3fa 0%, #ffffff 48%, #e9f0f9 100%);
+  background: linear-gradient(135deg, #8d97a1 0%, #ffffff 48%, #e9f0f9 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
