@@ -1,170 +1,169 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import api from "../services/api";
+import MunicipalEmblem from "../components/auth/MunicipalEmblem";
+import LoginWaves from "../components/auth/LoginWaves";
+import MunicipalBuildingBg from "../components/auth/MunicipalBuildingBg";
+import AuthCardHeader from "../components/auth/AuthCardHeader";
+import AuthInputField from "../components/auth/AuthInputField";
+import AuthSubmitButton from "../components/auth/AuthSubmitButton";
+import TestAccountsBox from "../components/auth/TestAccountsBox";
+import RegisterExtraFields from "../components/auth/RegisterExtraFields";
 
 export default function AuthPage({ onLoginSuccess }) {
-  const [modoRegistro, setModoRegistro] = useState(false);
+  const [isRegister, setIsRegister] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [exito, setExito] = useState("");
   const [form, setForm] = useState({
+    nombre_completo: "",
     dni: "",
-    nombres: "",
-    apellidos: "",
     email: "",
-    telefono: "",
     password: "",
-    consentimiento_datos: false,
   });
-  const [mensaje, setMensaje] = useState({ tipo: "", texto: "" });
+
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSelectTestAccount = (email, password) => {
+    setError("");
+    setExito("");
+    setForm((prev) => ({ ...prev, email, password }));
+  };
+
+  const toggleMode = () => {
+    setIsRegister((prev) => !prev);
+    setError("");
+    setExito("");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMensaje({ tipo: "", texto: "" });
+    setError("");
+    setExito("");
+    setLoading(true);
 
     try {
-      if (modoRegistro) {
-        await api.post("/auth/registro", form);
-        setMensaje({ tipo: "success", texto: "Registro exitoso. Ahora puede iniciar sesión." });
-        setModoRegistro(false);
-      } else {
-        const { data } = await api.post("/auth/login", {
-          email: form.email,
-          password: form.password,
-        });
+      const endpoint = isRegister ? "/auth/register" : "/auth/login";
+      const payload = isRegister
+        ? {
+            nombre_completo: form.nombre_completo,
+            dni: form.dni,
+            email: form.email,
+            password: form.password,
+          }
+        : {
+            email: form.email,
+            password: form.password,
+          };
+
+      const { data } = await api.post(endpoint, payload);
+
+      if (data.token && data.usuario) {
         localStorage.setItem("yau_token", data.token);
         localStorage.setItem("yau_usuario", JSON.stringify(data.usuario));
         onLoginSuccess(data.usuario);
+      } else if (isRegister) {
+        setExito(data.mensaje || "Cuenta creada correctamente. Ahora inicia sesión.");
+        setIsRegister(false);
       }
     } catch (err) {
-      setMensaje({
-        tipo: "danger",
-        texto: err.response?.data?.error || "Ocurrió un error al procesar la solicitud.",
-      });
+      setError(
+        err.response?.data?.error ||
+          err.response?.data?.mensaje ||
+          "No se pudo completar la autenticación. Verifica tus credenciales."
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="container py-5">
-      <div className="row justify-content-center">
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow border-0">
-            <div className="card-header bg-yau-primary text-white text-center py-3">
-              <h5 className="mb-0">{modoRegistro ? "Registro de Ciudadano" : "Acceso al Sistema Municipal"}</h5>
-            </div>
-            <div className="card-body p-4">
-              {mensaje.texto && <div className={`alert alert-${mensaje.tipo}`}>{mensaje.texto}</div>}
+    <section className="auth-scene">
+      <LoginWaves />
+      <MunicipalBuildingBg />
 
-              <form onSubmit={handleSubmit}>
-                {modoRegistro && (
-                  <>
-                    <div className="mb-3">
-                      <label className="form-label">DNI (8 dígitos)</label>
-                      <input
-                        type="text"
-                        maxLength="8"
-                        className="form-control"
-                        required
-                        value={form.dni}
-                        onChange={(e) => setForm({ ...form, dni: e.target.value })}
-                      />
-                    </div>
-                    <div className="row g-2 mb-3">
-                      <div className="col-6">
-                        <label className="form-label">Nombres</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          required
-                          value={form.nombres}
-                          onChange={(e) => setForm({ ...form, nombres: e.target.value })}
-                        />
-                      </div>
-                      <div className="col-6">
-                        <label className="form-label">Apellidos</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          required
-                          value={form.apellidos}
-                          onChange={(e) => setForm({ ...form, apellidos: e.target.value })}
-                        />
-                      </div>
-                    </div>
-                    <div className="mb-3">
-                      <label className="form-label">Teléfono</label>
-                      <input
-                        type="text"
-                        className="form-control"
-                        value={form.telefono}
-                        onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                      />
-                    </div>
-                  </>
-                )}
+      <div className="container-fluid px-3 px-md-5 py-5 position-relative" style={{ zIndex: 10 }}>
+        <div className="row align-items-center justify-content-center g-4">
+          <div className="col-12 col-lg-4 d-flex justify-content-center">
+            <MunicipalEmblem />
+          </div>
 
-                <div className="mb-3">
-                  <label className="form-label">Correo Electrónico</label>
-                  <input
-                    type="email"
-                    className="form-control"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  />
-                </div>
+          <div className="col-12 col-md-9 col-lg-4 d-flex justify-content-center">
+            <div className="auth-card w-100" style={{ maxWidth: "445px" }}>
+              <AuthCardHeader isRegister={isRegister} />
 
-                <div className="mb-3">
-                  <label className="form-label">Contraseña</label>
-                  <input
-                    type="password"
-                    className="form-control"
-                    required
-                    value={form.password}
-                    onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  />
-                </div>
-
-                {modoRegistro && (
-                  <div className="form-check mb-3">
-                    <input
-                      className="form-check-input"
-                      type="checkbox"
-                      id="chkProteccionDatos"
-                      checked={form.consentimiento_datos}
-                      onChange={(e) => setForm({ ...form, consentimiento_datos: e.target.checked })}
-                      required
-                    />
-                    <label className="form-check-label small text-muted" htmlFor="chkProteccionDatos">
-                      Autorizo el tratamiento de mis datos personales conforme a la Ley N° 29733 de Protección de Datos Personales.
-                    </label>
+              <div className="px-4 pb-4 pt-2">
+                {error && (
+                  <div className="alert alert-danger py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+                    <i className="bi bi-exclamation-triangle-fill flex-shrink-0" />
+                    <span>{error}</span>
                   </div>
                 )}
 
-                <div className="d-grid mb-3">
-                  <button type="submit" className="btn btn-yau">
-                    {modoRegistro ? "Crear Cuenta" : "Iniciar Sesión"}
-                  </button>
-                </div>
-              </form>
+                {exito && (
+                  <div className="alert alert-success py-2 px-3 small d-flex align-items-center gap-2 mb-3">
+                    <i className="bi bi-check-circle-fill flex-shrink-0" />
+                    <span>{exito}</span>
+                  </div>
+                )}
 
-              <div className="text-center">
-                <button
-                  type="button"
-                  className="btn btn-link btn-sm text-decoration-none"
-                  onClick={() => setModoRegistro(!modoRegistro)}
-                >
-                  {modoRegistro ? "¿Ya tienes cuenta? Inicia sesión" : "¿Eres ciudadano nuevo? Regístrate aquí"}
-                </button>
+                <form onSubmit={handleSubmit}>
+                  {isRegister && (
+                    <RegisterExtraFields form={form} onChange={handleChange} />
+                  )}
+
+                  <AuthInputField
+                    id="auth-email"
+                    name="email"
+                    label="Correo Electrónico"
+                    iconClass="bi-envelope-fill"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="Ingresa tu correo electrónico"
+                    autoComplete="email"
+                  />
+
+                  <AuthInputField
+                    id="auth-password"
+                    name="password"
+                    label="Contraseña"
+                    iconClass="bi-lock-fill"
+                    type="password"
+                    value={form.password}
+                    onChange={handleChange}
+                    placeholder="Ingresa tu contraseña"
+                    autoComplete={isRegister ? "new-password" : "current-password"}
+                  />
+
+                  <AuthSubmitButton loading={loading} isRegister={isRegister} />
+                </form>
+
+                <div className="auth-divider my-3">
+                  <span className="small text-secondary">
+                    {isRegister ? "¿Ya tienes cuenta? " : "¿Eres ciudadano nuevo? "}
+                    <button
+                      type="button"
+                      onClick={toggleMode}
+                      className="btn btn-link p-0 border-0 align-baseline fw-bold text-decoration-none"
+                      style={{ color: "#1652a8", fontSize: "0.875rem" }}
+                    >
+                      {isRegister ? "Inicia sesión" : "Regístrate aquí"}
+                    </button>
+                  </span>
+                </div>
+
+                {!isRegister && (
+                  <TestAccountsBox onSelectAccount={handleSelectTestAccount} />
+                )}
               </div>
-
-              {!modoRegistro && (
-                <div className="mt-3 p-2 bg-light border rounded small text-muted">
-                  <strong>Cuentas de prueba (Clave: <code>Yau2026*</code>):</strong>
-                  <div>Mesa de Partes: <code>mesapartes@muniyau.gob.pe</code></div>
-                  <div>RRHH: <code>rrhh@muniyau.gob.pe</code></div>
-                </div>
-              )}
             </div>
           </div>
+
+          <div className="d-none d-lg-block col-lg-4" />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
