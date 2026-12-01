@@ -164,3 +164,33 @@ body {
   border-color: var(--yau-primary);
   background-color: #f1f6fb;
 }
+
+/* Separador con líneas laterales en el formulario */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #dbe4f0;
+}
+
+/* Ajustes responsivos del escenario de acceso */
+.auth-scene {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 991.98px) {
+  .auth-scene {
+    padding-bottom: 2.5rem;
+  }
+
+  .auth-card {
+    box-shadow: 0 14px 32px rgba(9, 39, 81, 0.12);
+  }
+}
