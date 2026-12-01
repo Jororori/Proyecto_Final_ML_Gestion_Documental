@@ -3,116 +3,110 @@ import React from "react";
 export default function HomeHeroBanner() {
   return (
     <div className="home-hero">
-      {/* Ilustración de cielo y fachada del Palacio Municipal a la derecha */}
+      {/* Ilustración del Palacio Municipal y banderas sin recorte */}
       <div
-        className="position-absolute top-0 end-0 h-100"
-        style={{ width: "68%", pointerEvents: "none", zIndex: 1 }}
+        className="position-absolute top-0 end-0 h-100 d-none d-md-flex justify-content-end align-items-end"
+        style={{ width: "62%", pointerEvents: "none", zIndex: 1 }}
         aria-hidden="true"
       >
         <svg
-          viewBox="0 0 960 420"
+          viewBox="0 0 760 360"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-100 h-100"
-          preserveAspectRatio="xMaxYMax slice"
+          className="h-100 w-100"
+          preserveAspectRatio="xMaxYMax meet"
         >
           <defs>
-            <linearGradient id="skyYau" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#69B3F5" />
-              <stop offset="55%" stopColor="#A8D5FA" />
-              <stop offset="100%" stopColor="#E6F2FC" />
-            </linearGradient>
             <linearGradient id="glassYau" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#1D4ED8" />
               <stop offset="100%" stopColor="#0F2D5E" />
             </linearGradient>
           </defs>
 
-          {/* Cielo y nubes suaves */}
-          <rect width="960" height="420" fill="url(#skyYau)" />
-          <ellipse cx="220" cy="85" rx="130" ry="34" fill="#FFFFFF" opacity="0.55" />
-          <ellipse cx="320" cy="70" rx="90" ry="26" fill="#FFFFFF" opacity="0.6" />
-          <ellipse cx="760" cy="78" rx="150" ry="36" fill="#FFFFFF" opacity="0.5" />
-          <ellipse cx="520" cy="120" rx="115" ry="24" fill="#FFFFFF" opacity="0.4" />
+          {/* Nubes suaves */}
+          <ellipse cx="140" cy="68" rx="95" ry="22" fill="#FFFFFF" opacity="0.55" />
+          <ellipse cx="220" cy="56" rx="68" ry="18" fill="#FFFFFF" opacity="0.6" />
+          <ellipse cx="520" cy="52" rx="110" ry="24" fill="#FFFFFF" opacity="0.45" />
 
-          {/* Fachada Principal del Palacio Municipal */}
-          <polygon points="340,145 785,68 960,82 960,420 340,420" fill="#ECE9E2" />
-          <polygon points="340,145 785,68 785,420 340,420" fill="#F5F3EE" />
+          {/* Astas y Banderas con margen superior completo */}
+          <line x1="566" y1="14" x2="566" y2="340" stroke="#E2E8F0" strokeWidth="4" />
+          <path d="M568 18 L612 31 L612 73 L568 60 Z" fill="#DC2626" />
+          <path d="M582 22 L598 27 L598 69 L582 64 Z" fill="#FFFFFF" />
+
+          <line x1="622" y1="30" x2="622" y2="340" stroke="#E2E8F0" strokeWidth="3.5" />
+          <path d="M624 34 L658 45 L658 80 L624 69 Z" fill="#1D4ED8" />
+          <circle cx="641" cy="57" r="6" fill="#F5B82E" />
+
+          {/* Estructura del Palacio Municipal */}
+          <polygon points="150,152 548,86 760,104 760,360 150,360" fill="#ECE9E2" />
+          <polygon points="150,152 548,86 548,360 150,360" fill="#F5F3EE" />
 
           {/* Cornisa superior */}
-          <polygon points="330,142 785,60 960,76 960,92 785,78 330,158" fill="#DCD8CE" />
+          <polygon points="142,148 548,79 760,98 760,111 548,94 142,162" fill="#DCD8CE" />
 
-          {/* Texto institucional en fachada */}
+          {/* Texto institucional en la fachada */}
           <text
-            x="458"
-            y="147"
+            x="255"
+            y="153"
             fill="#0F294A"
-            fontSize="21"
+            fontSize="18.5"
             fontWeight="800"
-            letterSpacing="0.8"
-            transform="rotate(-9.5 458 147)"
+            letterSpacing="0.7"
+            transform="rotate(-9.2 255 153)"
           >
             MUNICIPALIDAD PROVINCIAL
           </text>
           <text
-            x="555"
-            y="156"
+            x="342"
+            y="162"
             fill="#0F294A"
-            fontSize="21"
+            fontSize="18.5"
             fontWeight="800"
-            letterSpacing="1.2"
-            transform="rotate(-9.5 555 156)"
+            letterSpacing="1.1"
+            transform="rotate(-9.2 342 162)"
           >
             DE YAU
           </text>
 
-          {/* Ventanal central reflectante azul */}
-          <polygon points="468,198 730,155 730,400 468,408" fill="url(#glassYau)" opacity="0.88" />
-          {/* Rejilla de vidrio */}
-          <g stroke="#CBD5E1" strokeWidth="3.5" opacity="0.85">
-            <line x1="520" y1="189" x2="520" y2="406" />
-            <line x1="572" y1="180" x2="572" y2="405" />
-            <line x1="625" y1="172" x2="625" y2="403" />
-            <line x1="678" y1="163" x2="678" y2="401" />
-            <line x1="468" y1="252" x2="730" y2="215" />
-            <line x1="468" y1="306" x2="730" y2="275" />
-            <line x1="468" y1="358" x2="730" y2="335" />
+          {/* Ventanal central de vidrio */}
+          <polygon points="262,194 504,157 504,348 262,354" fill="url(#glassYau)" opacity="0.88" />
+          <g stroke="#CBD5E1" strokeWidth="3" opacity="0.85">
+            <line x1="310" y1="186" x2="310" y2="353" />
+            <line x1="358" y1="179" x2="358" y2="352" />
+            <line x1="406" y1="172" x2="406" y2="350" />
+            <line x1="455" y1="164" x2="455" y2="349" />
+            <line x1="262" y1="240" x2="504" y2="208" />
+            <line x1="262" y1="286" x2="504" y2="258" />
+            <line x1="262" y1="328" x2="504" y2="306" />
           </g>
 
-          {/* Columnas y ventanas izquierda */}
-          <g fill="#1E3A5F" opacity="0.85">
-            <polygon points="358,215 390,210 390,256 358,260" />
-            <polygon points="406,207 438,202 438,248 406,252" />
-            <polygon points="358,278 390,274 390,322 358,325" />
-            <polygon points="406,271 438,267 438,315 406,318" />
+          {/* Ventanas laterales izquierda */}
+          <g fill="#1E3A5F" opacity="0.82">
+            <polygon points="168,208 196,204 196,244 168,247" />
+            <polygon points="210,202 238,198 238,238 210,241" />
+            <polygon points="168,262 196,258 196,298 168,301" />
+            <polygon points="210,256 238,252 238,292 210,295" />
           </g>
 
-          {/* Ventanas derecha */}
-          <g fill="#1E3A5F" opacity="0.85">
-            <polygon points="808,118 858,121 858,176 808,173" />
-            <polygon points="878,123 928,126 928,181 878,178" />
-            <polygon points="808,204 858,206 858,262 808,260" />
-            <polygon points="878,208 928,210 928,266 878,264" />
-            <polygon points="808,292 858,294 858,348 808,346" />
-            <polygon points="878,295 928,297 928,351 878,349" />
+          {/* Ventanas laterales derecha */}
+          <g fill="#1E3A5F" opacity="0.82">
+            <polygon points="574,132 622,135 622,182 574,179" />
+            <polygon points="642,137 690,140 690,187 642,184" />
+            <polygon points="710,142 750,145 750,192 710,189" />
+            <polygon points="574,204 622,206 622,254 574,252" />
+            <polygon points="642,208 690,210 690,258 642,256" />
+            <polygon points="710,212 750,214 750,262 710,260" />
+            <polygon points="574,276 622,278 622,324 574,322" />
+            <polygon points="642,279 690,281 690,327 642,325" />
           </g>
 
-          {/* Astas y banderas (Perú e Institucional) */}
-          <line x1="785" y1="30" x2="785" y2="395" stroke="#E2E8F0" strokeWidth="4.5" />
-          <path d="M787 36 L834 52 L834 102 L787 86 Z" fill="#DC2626" />
-          <path d="M803 41 L819 47 L819 97 L803 91 Z" fill="#FFFFFF" />
-
-          <line x1="846" y1="54" x2="846" y2="395" stroke="#E2E8F0" strokeWidth="4" />
-          <path d="M848 60 L886 74 L886 114 L848 100 Z" fill="#1D4ED8" />
-          <circle cx="867" cy="87" r="7" fill="#F5B82E" />
-
-          {/* Vegetación frontal */}
-          <circle cx="325" cy="395" r="56" fill="#2E6F36" />
-          <circle cx="385" cy="405" r="44" fill="#3B8744" />
-          <circle cx="275" cy="410" r="48" fill="#245B2B" />
-          <circle cx="780" cy="405" r="42" fill="#2E6F36" />
-          <circle cx="855" cy="412" r="46" fill="#3B8744" />
-          <circle cx="935" cy="402" r="52" fill="#245B2B" />
+          {/* Árboles frontales */}
+          <circle cx="135" cy="342" r="42" fill="#2E6F36" />
+          <circle cx="185" cy="348" r="34" fill="#3B8744" />
+          <circle cx="95" cy="352" r="36" fill="#245B2B" />
+          <circle cx="568" cy="348" r="34" fill="#2E6F36" />
+          <circle cx="635" cy="352" r="38" fill="#3B8744" />
+          <circle cx="715" cy="346" r="44" fill="#245B2B" />
         </svg>
       </div>
 
@@ -120,37 +114,37 @@ export default function HomeHeroBanner() {
       <div className="home-hero-overlay" />
 
       {/* Contenido textual del Hero */}
-      <div className="container-fluid px-4 px-lg-5 py-5 position-relative" style={{ zIndex: 5 }}>
+      <div className="container-fluid px-4 px-lg-5 py-3 py-lg-4 position-relative" style={{ zIndex: 5 }}>
         <div className="row">
-          <div className="col-12 col-lg-7 col-xl-6">
+          <div className="col-12 col-lg-8 col-xl-7">
             <h1
-              className="mb-2"
+              className="mb-1"
               style={{
                 color: "#092751",
-                fontSize: "clamp(2rem, 3.6vw, 3.15rem)",
+                fontSize: "clamp(1.6rem, 2.75vw, 2.55rem)",
                 lineHeight: 1.15,
                 letterSpacing: "-0.02em",
               }}
             >
               <span className="fw-medium d-block">¡Bienvenido a la</span>
-              <span className="fw-extrabold d-block" style={{ fontWeight: 800 }}>
+              <span className="d-block" style={{ fontWeight: 800 }}>
                 Municipalidad Provincial de Yau!
               </span>
             </h1>
 
-            <p className="fs-4 fw-medium mb-2" style={{ color: "#2c4668" }}>
+            <p className="fs-5 fw-medium mb-2" style={{ color: "#2c4668" }}>
               Trabajando por un mejor Yau
             </p>
 
-            <div className="home-hero-accent-bar mb-3" />
+            <div className="home-hero-accent-bar mb-2" />
 
             <p
               className="mb-0"
               style={{
                 color: "#334155",
-                fontSize: "1.05rem",
-                maxWidth: "490px",
-                lineHeight: 1.55,
+                fontSize: "0.95rem",
+                maxWidth: "460px",
+                lineHeight: 1.45,
               }}
             >
               Accede a nuestros servicios en línea y mantente informado sobre nuestras
