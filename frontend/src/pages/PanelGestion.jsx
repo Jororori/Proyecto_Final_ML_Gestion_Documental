@@ -196,7 +196,7 @@ export default function PanelGestion({ usuario }) {
             </div>
             <div className="col-12 text-end">
               <button type="submit" className="btn btn-yau px-4" disabled={enviando}>
-                {enviando ? "Analizando con IA y Registrando..." : "Registrar Expediente"}
+                {enviando ? "Analizando con IA y Registrando..." : "Enviar Expediente"}
               </button>
             </div>
           </form>
