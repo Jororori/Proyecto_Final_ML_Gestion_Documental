@@ -5,7 +5,7 @@ export default function MainNavbar({ usuario, notificaciones, onLimpiarNotificac
     <nav className="navbar navbar-expand-lg navbar-dark bg-yau-primary shadow-sm sticky-top">
       <div className="container-fluid px-4">
         <a
-          className="navbar-brand d-flex align-items-center gap-2 fw-bold"
+          className="navbar-brand d-flex align-items-center gap-3 fw-bold"
           href="#inicio"
           onClick={(e) => {
             e.preventDefault();
@@ -14,8 +14,8 @@ export default function MainNavbar({ usuario, notificaciones, onLimpiarNotificac
         >
           <i className="bi bi-bank2 fs-4 text-warning"></i>
           <div>
-            <span>Municipalidad Provincial de Yau</span>
-            <small className="d-block fw-normal text-white-50" style={{ fontSize: "0.72rem" }}>
+          <span className="lh-1">Municipalidad Provincial de Yau</span>
+            <small className="d-block fw-normal text-white-75" style={{ fontSize: "0.72rem" }}>
               Sistema Inteligente de Gestión Documental y RRHH
             </small>
           </div>
