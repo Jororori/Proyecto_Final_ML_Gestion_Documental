@@ -51,6 +51,19 @@ export default function MainNavbar({
                 onClick={() => setVistaActiva("tracking")}
               >
                 <i className="bi bi-house-door-fill" />
+                <span>Inicio</span>
+              </button>
+            </li>
+
+            <li className="nav-item">
+              <button
+                type="button"
+                className={`nav-link btn btn-link border-0 d-flex align-items-center gap-2 px-2 ${
+                  vistaActiva === "tracking" ? "active fw-semibold text-white" : "text-white-50"
+                }`}
+                onClick={() => setVistaActiva("tracking")}
+              >
+                <i className="bi bi-search" />
                 <span>Consulta Expediente</span>
               </button>
             </li>
