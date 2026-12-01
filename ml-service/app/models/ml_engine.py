@@ -1,4 +1,4 @@
-﻿import re
+import re
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.ensemble import RandomForestClassifier
@@ -8,12 +8,25 @@ from app.processors.pdf_extractor import normalizar_texto
 
 
 class MunicipalMLEngine:
+    """Motor de Inteligencia Artificial para priorización de trámites y evaluación de CVs CAS."""
+
+    PESO_SIMILITUD = 0.35
+    PESO_KEYWORDS = 0.45
+    PESO_REQUISITOS = 0.20
+    UMBRAL_APROBACION_CV = 60.0
+    DIAS_ATENCION = {"ALTA": 2, "MEDIA": 5, "BAJA": 10}
+    PALABRAS_CRITICAS = [
+        "urgente", "emergencia", "peligro", "plazo",
+        "apelacion", "transparencia", "colapso"
+    ]
+
     def __init__(self):
         self.modelo_prioridad = None
         self.modelo_area = None
         self._entrenar_modelos_base()
 
     def _entrenar_modelos_base(self):
+        """Entrena los modelos TF-IDF + Random Forest para prioridad y área municipal."""
         dataset_entrenamiento = [
             ("emergencia colapso desague riesgo derrumbe muro defensa civil peligro", "ALTA", 2),
             ("solicitud urgente agua potable cisterna emergencia sanitaria poblacion", "ALTA", 5),
@@ -49,6 +62,7 @@ class MunicipalMLEngine:
         self.modelo_area.fit(textos, areas)
 
     def clasificar_tramite(self, tipo_tramite: str, asunto: str, texto_pdf: str) -> dict:
+        """Clasifica un expediente administrativo y estima su urgencia, área y plazo."""
         texto_combinado = normalizar_texto(f"{tipo_tramite} {asunto} {texto_pdf[:1500]}")
 
         if not texto_combinado:
@@ -68,22 +82,21 @@ class MunicipalMLEngine:
             probs[i] * peso_clases.get(clases[i], 50.0) for i in range(len(clases))
         )
 
-        palabras_criticas = ["urgente", "emergencia", "peligro", "plazo", "apelacion", "transparencia", "colapso"]
-        if any(p in texto_combinado for p in palabras_criticas):
+        if any(p in texto_combinado for p in self.PALABRAS_CRITICAS):
             prioridad_pred = "ALTA"
             score_urgencia = max(score_urgencia, 88.5)
 
         area_pred = int(self.modelo_area.predict([texto_combinado])[0])
-        dias_map = {"ALTA": 2, "MEDIA": 5, "BAJA": 10}
 
         return {
             "prioridad_ml": prioridad_pred,
             "score_urgencia": round(float(score_urgencia), 2),
             "area_sugerida_ml": area_pred,
-            "tiempo_estimado_dias": dias_map.get(prioridad_pred, 5)
+            "tiempo_estimado_dias": self.DIAS_ATENCION.get(prioridad_pred, 5)
         }
 
     def evaluar_cv(self, texto_cv: str, descripcion_perfil: str, requisitos: dict) -> dict:
+        """Evalúa la compatibilidad de un currículo frente al perfil y requisitos CAS."""
         cv_norm = normalizar_texto(texto_cv)
         perfil_norm = normalizar_texto(descripcion_perfil)
 
@@ -128,12 +141,12 @@ class MunicipalMLEngine:
         puntaje_requisitos = (50.0 if cumple_grado else 0.0) + (50.0 if cumple_experiencia else 20.0)
 
         puntaje_final = (
-            (puntaje_similitud * 0.35) +
-            (ratio_keywords * 0.45) +
-            (puntaje_requisitos * 0.20)
+            (puntaje_similitud * self.PESO_SIMILITUD) +
+            (ratio_keywords * self.PESO_KEYWORDS) +
+            (puntaje_requisitos * self.PESO_REQUISITOS)
         )
         puntaje_final = round(min(max(puntaje_final, 0.0), 100.0), 2)
-        es_apto = puntaje_final >= 60.0
+        es_apto = puntaje_final >= self.UMBRAL_APROBACION_CV
 
         return {
             "puntaje_compatibilidad": puntaje_final,
