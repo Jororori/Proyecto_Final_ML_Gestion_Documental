@@ -1,6 +1,8 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { io } from "socket.io-client";
 import MainNavbar from "./components/layout/MainNavbar";
+import InstitutionalFooter from "./components/InstitutionalFooter";
+import HomePage from "./pages/HomePage";
 import TrackingPublico from "./pages/TrackingPublico";
 import AuthPage from "./pages/AuthPage";
 import PanelGestion from "./pages/PanelGestion";
@@ -13,7 +15,7 @@ export default function App() {
     const saved = localStorage.getItem("yau_usuario");
     return saved ? JSON.parse(saved) : null;
   });
-  const [vistaActiva, setVistaActiva] = useState("tracking");
+  const [vistaActiva, setVistaActiva] = useState("inicio");
   const [notificaciones, setNotificaciones] = useState([]);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ export default function App() {
     localStorage.removeItem("yau_token");
     localStorage.removeItem("yau_usuario");
     setUsuario(null);
-    setVistaActiva("tracking");
+    setVistaActiva("inicio");
   };
 
   return (
@@ -67,16 +69,17 @@ export default function App() {
         setVistaActiva={setVistaActiva}
       />
 
-      <main className="flex-grow-1">
+      <main className="flex-grow-1 d-flex flex-column">
+        {vistaActiva === "inicio" && (
+          <HomePage usuario={usuario} setVistaActiva={setVistaActiva} />
+        )}
         {vistaActiva === "tracking" && <TrackingPublico />}
         {vistaActiva === "convocatorias" && <ConvocatoriasPage usuario={usuario} />}
         {vistaActiva === "auth" && <AuthPage onLoginSuccess={handleLoginSuccess} />}
         {vistaActiva === "panel" && usuario && <PanelGestion usuario={usuario} />}
       </main>
 
-      <footer className="bg-white border-top py-3 text-center text-muted small">
-        Municipalidad Provincial de Yau — Plataforma de Modernización y Transparencia Pública (2026)
-      </footer>
+      <InstitutionalFooter />
     </div>
   );
 }

@@ -1,120 +1,195 @@
-﻿import React from "react";
+import React, { useState } from "react";
 
-export default function MainNavbar({ usuario, notificaciones, onLimpiarNotificaciones, onLogout, vistaActiva, setVistaActiva }) {
+export default function MainNavbar({
+  usuario,
+  notificaciones = [],
+  onLimpiarNotificaciones,
+  onLogout,
+  vistaActiva,
+  setVistaActiva,
+}) {
+  const [mostrarNotif, setMostrarNotif] = useState(false);
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-yau-primary shadow-sm sticky-top">
-      <div className="container-fluid px-4">
-        <a
-          className="navbar-brand d-flex align-items-center gap-2 fw-bold"
-          href="#inicio"
-          onClick={(e) => {
-            e.preventDefault();
-            setVistaActiva("tracking");
-          }}
+    <nav className="navbar navbar-expand-lg navbar-dark bg-yau-primary shadow-sm py-2 px-3 px-lg-4">
+      <div className="container-fluid">
+        {/* Marca institucional */}
+        <button
+          type="button"
+          className="navbar-brand btn btn-link text-decoration-none d-flex align-items-center gap-2 p-0 border-0 text-white text-start"
+          onClick={() => setVistaActiva("inicio")}
         >
-          <i className="bi bi-bank2 fs-4 text-warning"></i>
-          <div>
-            <span>Municipalidad Provincial de Yau</span>
-            <small className="d-block fw-normal text-white-50" style={{ fontSize: "0.72rem" }}>
-              Sistema Inteligente de Gestión Documental y RRHH
-            </small>
-          </div>
-        </a>
+          <i className="bi bi-bank2 fs-3" style={{ color: "#F5B82E" }} />
+          <span className="fw-bold lh-sm" style={{ fontSize: "1rem", letterSpacing: "-0.01em" }}>
+            Municipalidad Provincial
+            <br />
+            de Yau
+          </span>
+        </button>
+
+        <span className="navbar-yau-divider mx-3 d-none d-lg-inline-block" />
 
         <button
           className="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarYau"
+          aria-controls="navbarYau"
+          aria-expanded="false"
+          aria-label="Abrir navegación"
         >
-          <span className="navbar-toggler-icon"></span>
+          <span className="navbar-toggler-icon" />
         </button>
 
         <div className="collapse navbar-collapse" id="navbarYau">
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-1">
+          {/* Enlaces principales */}
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-3">
             <li className="nav-item">
               <button
-                className={`btn btn-sm ${vistaActiva === "tracking" ? "btn-warning fw-semibold" : "btn-outline-light border-0"}`}
-                onClick={() => setVistaActiva("tracking")}
+                type="button"
+                className={`nav-link btn btn-link border-0 d-flex align-items-center gap-2 px-2 ${
+                  vistaActiva === "inicio" ? "active fw-semibold text-white" : "text-white-50"
+                }`}
+                onClick={() => setVistaActiva("inicio")}
               >
-                <i className="bi bi-search me-1"></i>Consulta Expediente
+                <i className="bi bi-house-door" />
+                <span>Inicio</span>
               </button>
             </li>
 
             <li className="nav-item">
               <button
-                className={`btn btn-sm ${vistaActiva === "convocatorias" ? "btn-warning fw-semibold" : "btn-outline-light border-0"}`}
+                type="button"
+                className={`nav-link btn btn-link border-0 d-flex align-items-center gap-2 px-2 ${
+                  vistaActiva === "convocatorias" ? "active fw-semibold text-white" : "text-white-50"
+                }`}
                 onClick={() => setVistaActiva("convocatorias")}
               >
-                <i className="bi bi-briefcase me-1"></i>Convocatorias CAS
+                <i className="bi bi-briefcase" />
+                <span>Convocatorias CAS</span>
+              </button>
+            </li>
+
+            <li className="nav-item">
+              <button
+                type="button"
+                className={`nav-link btn btn-link border-0 d-flex align-items-center gap-2 px-2 ${
+                  vistaActiva === "tracking" ? "active fw-semibold text-white" : "text-white-50"
+                }`}
+                onClick={() => setVistaActiva("tracking")}
+              >
+                <i className="bi bi-file-earmark-text" />
+                <span>Seguimiento de Trámites</span>
               </button>
             </li>
 
             {usuario && (
               <li className="nav-item">
                 <button
-                  className={`btn btn-sm ${vistaActiva === "panel" ? "btn-warning fw-semibold" : "btn-outline-light border-0"}`}
+                  type="button"
+                  className={`nav-link btn btn-link border-0 d-flex align-items-center gap-2 px-2 ${
+                    vistaActiva === "panel" ? "active fw-semibold text-warning" : "text-white-50"
+                  }`}
                   onClick={() => setVistaActiva("panel")}
                 >
-                  <i className="bi bi-speedometer2 me-1"></i>
-                  {usuario.rol === "CIUDADANO" ? "Mis Trámites" : "Panel Administrativo"}
+                  <i className="bi bi-speedometer2" />
+                  <span>Panel de Gestión</span>
                 </button>
               </li>
             )}
           </ul>
 
-          <div className="d-flex align-items-center gap-3">
-            {/* Campana de Notificaciones en Tiempo Real */}
-            <div className="dropdown">
-              <button
-                className="btn btn-outline-light btn-sm position-relative"
-                type="button"
-                data-bs-toggle="dropdown"
-              >
-                <i className="bi bi-bell-fill"></i>
-                {notificaciones.length > 0 && (
-                  <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                    {notificaciones.length}
-                  </span>
-                )}
-              </button>
-              <ul className="dropdown-menu dropdown-menu-end shadow" style={{ minWidth: "320px", maxHeight: "350px", overflowY: "auto" }}>
-                <li className="dropdown-header d-flex justify-content-between align-items-center">
-                  <span className="fw-bold">Alertas en Tiempo Real</span>
+          {/* Acciones derecha */}
+          <div className="d-flex align-items-center gap-3 position-relative">
+            {usuario && (
+              <div className="position-relative">
+                <button
+                  type="button"
+                  className="btn btn-outline-light btn-sm position-relative d-flex align-items-center justify-content-center"
+                  style={{
+                    width: "38px",
+                    height: "36px",
+                    borderRadius: "8px",
+                    borderColor: "rgba(255,255,255,0.35)",
+                  }}
+                  onClick={() => setMostrarNotif((prev) => !prev)}
+                  aria-label="Notificaciones en tiempo real"
+                >
+                  <i className="bi bi-bell-fill" />
                   {notificaciones.length > 0 && (
-                    <button className="btn btn-link btn-sm p-0 text-decoration-none" onClick={onLimpiarNotificaciones}>
-                      Limpiar
-                    </button>
+                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                      {notificaciones.length}
+                    </span>
                   )}
-                </li>
-                <li><hr className="dropdown-divider" /></li>
-                {notificaciones.length === 0 ? (
-                  <li className="px-3 py-2 text-muted small">Sin notificaciones recientes</li>
-                ) : (
-                  notificaciones.map((n, idx) => (
-                    <li key={idx} className="px-3 py-2 border-bottom small">
-                      <div className="fw-semibold text-primary">{n.titulo}</div>
-                      <div>{n.mensaje}</div>
-                      <small className="text-muted">{n.hora}</small>
-                    </li>
-                  ))
+                </button>
+
+                {mostrarNotif && (
+                  <div
+                    className="card shadow-lg position-absolute end-0 mt-2 border-0"
+                    style={{ width: "310px", zIndex: 1050 }}
+                  >
+                    <div className="card-header bg-yau-primary text-white d-flex justify-content-between align-items-center py-2">
+                      <span className="small fw-semibold">Notificaciones en Vivo</span>
+                      {notificaciones.length > 0 && (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-link text-warning p-0 text-decoration-none small"
+                          onClick={onLimpiarNotificaciones}
+                        >
+                          Limpiar
+                        </button>
+                      )}
+                    </div>
+                    <div className="list-group list-group-flush" style={{ maxHeight: "260px", overflowY: "auto" }}>
+                      {notificaciones.length === 0 ? (
+                        <div className="p-3 text-center text-muted small">
+                          Sin notificaciones recientes.
+                        </div>
+                      ) : (
+                        notificaciones.map((n, idx) => (
+                          <div key={idx} className="list-group-item py-2">
+                            <div className="d-flex justify-content-between align-items-center">
+                              <strong className="small text-dark">{n.titulo}</strong>
+                              <span className="text-muted" style={{ fontSize: "0.72rem" }}>
+                                {n.hora}
+                              </span>
+                            </div>
+                            <div className="small text-secondary">{n.mensaje}</div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
                 )}
-              </ul>
-            </div>
+              </div>
+            )}
+
+            <span className="navbar-yau-divider d-none d-lg-inline-block" />
 
             {usuario ? (
-              <div className="d-flex align-items-center gap-2 text-white">
-                <div className="text-end d-none d-md-block">
-                  <div className="small fw-semibold">{usuario.nombres} {usuario.apellidos}</div>
-                  <span className="badge bg-light text-dark" style={{ fontSize: "0.65rem" }}>{usuario.rol}</span>
-                </div>
-                <button className="btn btn-outline-warning btn-sm" onClick={onLogout}>
-                  <i className="bi bi-box-arrow-right me-1"></i>Salir
+              <div className="d-flex align-items-center gap-2">
+                <span className="text-white small d-none d-xl-inline">
+                  <i className="bi bi-person-circle me-1 text-warning" />
+                  {usuario.nombre_completo || usuario.email}
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-outline-warning btn-sm rounded-3 px-3 fw-semibold"
+                  onClick={onLogout}
+                >
+                  <i className="bi bi-box-arrow-right me-1" />
+                  Salir
                 </button>
               </div>
             ) : (
-              <button className="btn btn-warning btn-sm fw-semibold" onClick={() => setVistaActiva("auth")}>
-                <i className="bi bi-person-circle me-1"></i>Ingresar / Registrarse
+              <button
+                type="button"
+                className="btn btn-yau-gold btn-sm rounded-3 px-3 py-2 d-flex align-items-center gap-2"
+                onClick={() => setVistaActiva("auth")}
+              >
+                <i className="bi bi-person-fill" />
+                <span>Iniciar Sesión</span>
+                <i className="bi bi-arrow-right" />
               </button>
             )}
           </div>
