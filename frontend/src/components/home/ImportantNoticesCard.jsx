@@ -33,33 +33,37 @@ export default function ImportantNoticesCard() {
   return (
     <aside className="notices-card h-100 d-flex flex-column">
       <div className="notices-card-header d-flex align-items-center gap-2 text-white">
-        <i className="bi bi-megaphone-fill fs-4" style={{ color: "#F5B82E" }} />
-        <h5 className="fw-bold mb-0" style={{ letterSpacing: "-0.01em" }}>
+        <i className="bi bi-megaphone-fill fs-5" style={{ color: "#F5B82E" }} />
+        <h6 className="fw-bold mb-0" style={{ fontSize: "1.05rem", letterSpacing: "-0.01em" }}>
           Avisos Importantes
-        </h5>
+        </h6>
       </div>
 
-      <div className="p-3 px-4 flex-grow-1 d-flex flex-column justify-content-between">
+      <div className="px-3 py-2 flex-grow-1 d-flex flex-column justify-content-between">
         <div>
           {lista.map((aviso, index) => (
-            <div key={index} className="notice-item py-3 d-flex align-items-start gap-3">
+            <div key={index} className="notice-item py-2 d-flex align-items-start gap-2">
               <span className="notice-dot" />
-              <div style={{ lineHeight: 1.4 }}>
-                <div className="small text-secondary mb-1">{aviso.fecha}</div>
-                <div className="fw-bold" style={{ color: "#092751", fontSize: "0.95rem" }}>
+              <div style={{ lineHeight: 1.3 }}>
+                <div className="text-secondary" style={{ fontSize: "0.75rem" }}>
+                  {aviso.fecha}
+                </div>
+                <div className="fw-bold" style={{ color: "#092751", fontSize: "0.88rem" }}>
                   {aviso.titulo}
                 </div>
-                <div className="small text-secondary">{aviso.detalle}</div>
+                <div className="text-secondary" style={{ fontSize: "0.8rem" }}>
+                  {aviso.detalle}
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="text-end pt-2">
+        <div className="text-end pt-1">
           <button
             type="button"
             className="btn btn-link p-0 text-decoration-none fw-bold small d-inline-flex align-items-center gap-1"
-            style={{ color: "#124285" }}
+            style={{ color: "#124285", fontSize: "0.82rem" }}
             onClick={() => setVerTodos((prev) => !prev)}
           >
             <span>{verTodos ? "Ver menos" : "Ver más"}</span>
