@@ -12,7 +12,7 @@ export default function CvScoreProgress({ puntaje = 0, detalles = {} }) {
         <span className="fw-bold">{score.toFixed(1)}%</span>
         <small className="text-muted">Afinidad NLP</small>
       </div>
-      <div className="progress" style={{ height: "10px" }}>
+      <div className="progress rounded-pill" style={{ height: "12px" }}>
         <div
           className={`progress-bar ${barColor}`}
           role="progressbar"
@@ -23,12 +23,18 @@ export default function CvScoreProgress({ puntaje = 0, detalles = {} }) {
       {detalles?.palabras_encontradas && (
         <div className="mt-2">
           {detalles.palabras_encontradas.map((kw, i) => (
-            <span key={i} className="badge bg-success-subtle text-success border border-success-subtle me-1 mb-1">
+            <span
+              key={i}
+              className="badge bg-success-subtle text-success border border-success-subtle me-1 mb-1"
+            >
               <i className="bi bi-check2 me-1"></i>{kw}
             </span>
           ))}
           {detalles.palabras_faltantes?.map((kw, i) => (
-            <span key={i} className="badge bg-light text-muted border me-1 mb-1">
+            <span
+              key={i}
+              className="badge bg-light text-muted border me-1 mb-1"
+            >
               {kw}
             </span>
           ))}

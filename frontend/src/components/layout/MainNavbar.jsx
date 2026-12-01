@@ -11,6 +11,7 @@ export default function MainNavbar({
   const [mostrarNotif, setMostrarNotif] = useState(false);
 
   return (
+<<<<<<< HEAD
     <nav className="navbar navbar-expand-lg navbar-dark bg-yau-primary shadow-sm py-2 px-3 px-lg-4">
       <div className="container-fluid">
         {/* Marca institucional */}
@@ -28,6 +29,26 @@ export default function MainNavbar({
         </button>
 
         <span className="navbar-yau-divider mx-3 d-none d-lg-inline-block" />
+=======
+    <nav className="navbar navbar-expand-lg navbar-dark bg-yau-primary shadow-sm sticky-top">
+      <div className="container-fluid px-4">
+        <a
+          className="navbar-brand d-flex align-items-center gap-3 fw-bold"
+          href="#inicio"
+          onClick={(e) => {
+            e.preventDefault();
+            setVistaActiva("tracking");
+          }}
+        >
+          <i className="bi bi-bank2 fs-4 text-warning"></i>
+          <div>
+          <span className="lh-1">Municipalidad Provincial de Yau</span>
+            <small className="d-block fw-normal text-white-75" style={{ fontSize: "0.72rem" }}>
+              Sistema Inteligente de Gestión Documental y RRHH
+            </small>
+          </div>
+        </a>
+>>>>>>> origin/Josue
 
         <button
           className="navbar-toggler"
