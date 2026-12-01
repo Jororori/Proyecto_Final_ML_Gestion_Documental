@@ -1,0 +1,11 @@
+
+
+# === Ignorar archivos de entorno y PDFs de prueba/carga ===
+.env
+.env.*
+!.env.example
+**/.env
+*.pdf
+cvs_prueba_100/
+backend/uploads/*
+!backend/uploads/.gitkeep
