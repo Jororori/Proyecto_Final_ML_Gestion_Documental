@@ -10,12 +10,27 @@ import ConvocatoriasPage from "./pages/ConvocatoriasPage";
 
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || "http://localhost:4000";
 
-export default function App() {
-  const [usuario, setUsuario] = useState(() => {
+const VISTAS = Object.freeze({
+  INICIO: "inicio",
+  TRACKING: "tracking",
+  CONVOCATORIAS: "convocatorias",
+  AUTH: "auth",
+  PANEL: "panel",
+});
+
+function obtenerUsuarioGuardado() {
+  try {
     const saved = localStorage.getItem("yau_usuario");
     return saved ? JSON.parse(saved) : null;
-  });
-  const [vistaActiva, setVistaActiva] = useState("inicio");
+  } catch {
+    localStorage.removeItem("yau_usuario");
+    return null;
+  }
+}
+
+export default function App() {
+  const [usuario, setUsuario] = useState(obtenerUsuarioGuardado);
+  const [vistaActiva, setVistaActiva] = useState(VISTAS.INICIO);
   const [notificaciones, setNotificaciones] = useState([]);
 
   useEffect(() => {
@@ -48,14 +63,14 @@ export default function App() {
 
   const handleLoginSuccess = (user) => {
     setUsuario(user);
-    setVistaActiva("panel");
+    setVistaActiva(VISTAS.PANEL);
   };
 
   const handleLogout = () => {
     localStorage.removeItem("yau_token");
     localStorage.removeItem("yau_usuario");
     setUsuario(null);
-    setVistaActiva("inicio");
+    setVistaActiva(VISTAS.INICIO);
   };
 
   return (
@@ -70,13 +85,13 @@ export default function App() {
       />
 
       <main className="flex-grow-1 d-flex flex-column">
-        {vistaActiva === "inicio" && (
+        {vistaActiva === VISTAS.INICIO && (
           <HomePage usuario={usuario} setVistaActiva={setVistaActiva} />
         )}
-        {vistaActiva === "tracking" && <TrackingPublico />}
-        {vistaActiva === "convocatorias" && <ConvocatoriasPage usuario={usuario} />}
-        {vistaActiva === "auth" && <AuthPage onLoginSuccess={handleLoginSuccess} />}
-        {vistaActiva === "panel" && usuario && <PanelGestion usuario={usuario} />}
+        {vistaActiva === VISTAS.TRACKING && <TrackingPublico />}
+        {vistaActiva === VISTAS.CONVOCATORIAS && <ConvocatoriasPage usuario={usuario} />}
+        {vistaActiva === VISTAS.AUTH && <AuthPage onLoginSuccess={handleLoginSuccess} />}
+        {vistaActiva === VISTAS.PANEL && usuario && <PanelGestion usuario={usuario} />}
       </main>
 
       <InstitutionalFooter />
