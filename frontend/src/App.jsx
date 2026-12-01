@@ -1,6 +1,7 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { io } from "socket.io-client";
 import MainNavbar from "./components/layout/MainNavbar";
+import InstitutionalFooter from "./components/InstitutionalFooter";
 import TrackingPublico from "./pages/TrackingPublico";
 import AuthPage from "./pages/AuthPage";
 import PanelGestion from "./pages/PanelGestion";
@@ -67,16 +68,14 @@ export default function App() {
         setVistaActiva={setVistaActiva}
       />
 
-      <main className="flex-grow-1">
+      <main className="flex-grow-1 d-flex flex-column">
         {vistaActiva === "tracking" && <TrackingPublico />}
         {vistaActiva === "convocatorias" && <ConvocatoriasPage usuario={usuario} />}
         {vistaActiva === "auth" && <AuthPage onLoginSuccess={handleLoginSuccess} />}
         {vistaActiva === "panel" && usuario && <PanelGestion usuario={usuario} />}
       </main>
 
-      <footer className="bg-white border-top py-3 text-center text-muted small">
-        Municipalidad Provincial de Yau — Plataforma de Modernización y Transparencia Pública (2026)
-      </footer>
+      <InstitutionalFooter />
     </div>
   );
 }
