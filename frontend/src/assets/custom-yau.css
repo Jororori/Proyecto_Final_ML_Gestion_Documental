@@ -194,3 +194,94 @@ body {
     box-shadow: 0 14px 32px rgba(9, 39, 81, 0.12);
   }
 }
+
+/* === Escenario de Seguimiento de Trámites === */
+.tracking-scene {
+  position: relative;
+  flex: 1 0 auto;
+  min-height: calc(100vh - 122px);
+  background: linear-gradient(135deg, #eaf1fb 0%, #f7faff 50%, #edf4fc 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.tracking-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(9, 39, 81, 0.14);
+  border-bottom: 4px solid #f5b82e;
+  position: relative;
+  z-index: 10;
+}
+
+.tracking-card-header {
+  background: linear-gradient(90deg, #07224a 0%, #0d356b 65%, #082754 100%);
+  padding: 1.2rem 1.75rem;
+  border-bottom: 2.5px solid #f5b82e;
+}
+
+.tracking-example-badge {
+  background-color: #e8f1fd;
+  color: #0b3a7a;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.tracking-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1.5px solid #cddae8;
+  border-radius: 12px;
+  padding: 0.25rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tracking-input-wrapper:focus-within {
+  border-color: #123e7a;
+  box-shadow: 0 0 0 0.2rem rgba(18, 62, 122, 0.14);
+}
+
+.tracking-input-icon {
+  display: flex;
+  align-items: center;
+  padding-right: 0.75rem;
+  margin-right: 0.75rem;
+  border-right: 1.5px solid #dce5f0;
+  color: #092751;
+}
+
+.tracking-input-field {
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0.65rem 0.25rem;
+  font-size: 1rem;
+  width: 100%;
+  background: transparent;
+  color: #1e293b;
+}
+
+.btn-tracking-search {
+  background: linear-gradient(180deg, #103b73 0%, #072146 100%);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.02rem;
+  border-radius: 12px;
+  padding: 0.82rem 1.75rem;
+  box-shadow: 0 8px 18px rgba(9, 39, 81, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-tracking-search:hover {
+  background: linear-gradient(180deg, #164b8f 0%, #0b2d5c 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(9, 39, 81, 0.32);
+}
