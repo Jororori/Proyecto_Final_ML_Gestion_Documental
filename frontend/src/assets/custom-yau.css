@@ -433,3 +433,37 @@ body {
     );
   }
 }
+
+/* === Ajustes de encaje en pantalla completa (sin scroll en escritorio) === */
+.home-hero {
+  min-height: 240px;
+  background: linear-gradient(105deg, #e7f0fb 0%, #c8e3fc 48%, #7cbaf5 100%);
+}
+
+.home-section-title {
+  font-size: 1.2rem;
+}
+
+.quick-access-card {
+  padding: 1.15rem 1rem 1.05rem;
+}
+
+.quick-access-icon-wrap svg {
+  width: 52px;
+  height: 48px;
+}
+
+.btn-quick-access {
+  padding: 0.36rem 1.15rem;
+  font-size: 0.86rem;
+}
+
+.notices-card-header {
+  padding: 0.72rem 1rem;
+}
+
+@media (min-width: 1200px) and (min-height: 680px) {
+  .home-hero {
+    min-height: clamp(220px, 34vh, 290px);
+  }
+}
