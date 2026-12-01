@@ -1,11 +1,13 @@
-﻿import os
+import os
 import re
 import unicodedata
 import pdfplumber
 
+UPLOADS_BASE_DIR = "/app/uploads"
+
 
 def normalizar_texto(texto: str) -> str:
-    """Limpia acentos, caracteres especiales y espacios multiples."""
+    """Limpia acentos, caracteres especiales y espacios multiples para PLN."""
     if not texto:
         return ""
     texto = texto.lower()
@@ -23,11 +25,14 @@ def extraer_texto_pdf(ruta_relativa: str) -> str:
     Lee un PDF desde el volumen compartido /app/uploads.
     Ejemplo de ruta_relativa: 'tramites/archivo.pdf' o 'cvs/cv_juan.pdf'
     """
-    ruta_completa = os.path.join("/app/uploads", ruta_relativa)
+    if not ruta_relativa:
+        return ""
+
+    ruta_completa = os.path.join(UPLOADS_BASE_DIR, ruta_relativa)
     if not os.path.exists(ruta_completa):
         return ""
 
-    texto_paginas = []
+    texto_paginas: list[str] = []
     try:
         with pdfplumber.open(ruta_completa) as pdf:
             for pagina in pdf.pages:
