@@ -10,6 +10,7 @@ import TrackingResultPanel from "../components/tracking/TrackingResultPanel";
 export default function TrackingPublico() {
   const [codigo, setCodigo] = useState("");
   const [tramite, setTramite] = useState(null);
+  const [historial, setHistorial] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,10 +22,17 @@ export default function TrackingPublico() {
     setCargando(true);
     setError("");
     setTramite(null);
+    setHistorial([]);
 
     try {
       const { data } = await api.get(`/tramites/tracking/${codigoLimpio}`);
-      setTramite(data);
+      const movimientos = Array.isArray(data?.historial) ? data.historial : [];
+      const detalleTramite = data?.tramite
+        ? { ...data.tramite, historial: movimientos }
+        : data;
+
+      setTramite(detalleTramite);
+      setHistorial(movimientos);
     } catch (err) {
       setError(
         err.response?.status === 404
@@ -71,7 +79,7 @@ export default function TrackingPublico() {
               </div>
             </div>
 
-            <TrackingResultPanel tramite={tramite} />
+            <TrackingResultPanel tramite={tramite} historial={historial} />
           </div>
         </div>
       </div>
